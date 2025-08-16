@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H.M.Institution — One File (Bootstrap 5 + LocalStorage)</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--brand:#0d6efd}
+body{background:#f8fafc}
+.hero{background:linear-gradient(135deg,rgba(13,110,253,.08),rgba(25,135,84,.06));border-bottom:1px solid #e9ecef}
+.card-shadow{box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.gallery-grid img{width:100%;height:180px;object-fit:cover;border-radius:.75rem}
+footer{border-top:1px solid #e9ecef}
+@media print{ nav, footer, .btn, .navbar, #adminArea { display:none !important } }
+.badge-pill{border-radius:50rem}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">H.M.Institution</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#academic">Academic</a></li>
+        <li class="nav-item"><a class="nav-link" href="#administration">Administration</a></li>
+        <li class="nav-item"><a class="nav-link" href="#admission">Admission</a></li>
+        <li class="nav-item"><a class="nav-link" href="#result">Result</a></li>
+        <li class="nav-item"><a class="nav-link" href="#facilities">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contents">Digital Contents</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#loginModal">Admin Panel</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="container py-4">
+  <header class="py-5 hero text-center rounded-3">
+    <h1 class="display-6 fw-bold">H.M.Institution, Hostisunda, Wazirpur, Barisal</h1>
+    <p class="lead mt-2">EIIN: <span class="badge text-bg-primary">101034</span> • Phone: 01791-308293</p>
+    <p class="text-muted mb-0">One-File Final (Bootstrap 5 + LocalStorage)</p>
+  </header>
+  <div class="row g-4 mt-2">
+    <div class="col-md-6"><div class="card card-shadow h-100"><div class="card-body">
+      <h5 class="card-title mb-2">Latest Notice</h5>
+      <div id="homeNotice"></div>
+      <a href="#academic" class="btn btn-sm btn-primary mt-3">View Academic</a>
+    </div></div></div>
+    <div class="col-md-6"><div class="card card-shadow h-100"><div class="card-body">
+      <h5 class="card-title mb-2">Admission</h5>
+      <div id="homeAdmission"></div>
+      <a href="#admission" class="btn btn-sm btn-success mt-3">View Admission</a>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- SIMPLE CONTENT PAGES -->
+<section id="about" class="container py-5 d-none">
+  <h2 class="mb-3">About H.M.Institution</h2>
+  <div id="aboutContent"></div>
+</section>
+
+<section id="academic" class="container py-5 d-none">
+  <h2 class="mb-3">Academic</h2>
+  <div id="academicContent"></div>
+</section>
+
+<section id="administration" class="container py-5 d-none">
+  <h2 class="mb-3">Administration</h2>
+  <div id="administrationContent"></div>
+</section>
+
+<section id="admission" class="container py-5 d-none">
+  <h2 class="mb-3">Admission</h2>
+  <div id="admissionContent"></div>
+</section>
+
+<section id="contents" class="container py-5 d-none">
+  <h2 class="mb-3">Digital Contents</h2>
+  <div id="contentsContent"></div>
+</section>
+
+<section id="contact" class="container py-5 d-none">
+  <h2 class="mb-3">Contact</h2>
+  <div id="contactContent"></div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="container py-5 d-none">
+  <h2 class="mb-3">Find Result</h2>
+  <form id="search" class="row g-3">
+    <div class="col-md-3">
+      <label class="form-label">Examination</label>
+      <select class="form-select" name="exam"><option>Half-Yearly</option><option>Annual</option></select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Class</label>
+      <select class="form-select" name="cls"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Year</label>
+      <input type="number" class="form-control" name="year" value="2025">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Roll</label>
+      <input type="text" class="form-control" name="roll" required>
+    </div>
+    <div class="col-md-3 align-self-end">
+      <button class="btn btn-primary w-100" type="submit">Search</button>
+    </div>
+  </form>
+  <div id="resultOut" class="mt-4"></div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" class="container py-5 d-none">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card card-shadow">
+        <img id="facImg" class="card-img-top" alt="Facility">
+        <div class="card-body">
+          <h3 id="facTitle" class="card-title"></h3>
+          <p id="facDesc" class="card-text"></p>
+          <div id="facViews" class="small text-success"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card card-shadow">
+        <div class="card-body">
+          <h5 class="mb-3">All Facilities</h5>
+          <ul class="list-group list-group-flush" id="facList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="container py-5 d-none">
+  <h2 class="mb-3">Photo Gallery</h2>
+  <div id="galWrap"></div>
+</section>
+
+<footer class="text-center mt-5 mb-3 text-muted">© MD. JAHIRUL ISLAM, 01799220783</footer>
+
+<!-- ADMIN AREA (modal for login + admin dashboard/sections) -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Admin Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div id="loginErr" class="alert alert-danger d-none"></div>
+        <div class="vstack gap-2">
+          <input id="user" class="form-control" placeholder="Username">
+          <input id="pass" class="form-control" placeholder="Password" type="password">
+          <button id="loginBtn" class="btn btn-primary">Login</button>
+          <div class="small text-muted">Demo: <code>admin / 1234</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="adminArea" class="container py-5 d-none">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Admin Panel</h3>
+    <div>
+      <a class="btn btn-outline-secondary btn-sm" href="#home">Back to Site</a>
+      <button class="btn btn-outline-danger btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><a href="#admin-about" class="text-decoration-none"><div class="card card-shadow h-100"><div class="card-body"><h5>About</h5><p class="text-muted">Edit About</p></div></div></a></div>
+    <div class="col-md-4"><a href="#admin-academic" class="text-decoration-none"><div class="card card-shadow h-100"><div class="card-body"><h5>Academic</h5><p class="text-muted">Routine, Notice</p></div></div></a></div>
+    <div class="col-md-4"><a href="#admin-administration" class="text-decoration-none"><div class="card card-shadow h-100"><div class="card-body"><h5>Administration</h5><p class="text-muted">Governing body & staff</p></div></div></a></div>
+    <div class="col-md-4"><a href="#admin-admission" class="text-decoration-none"><div class="card card-shadow h-100"><div class="card-body"><h5>Admission</h5><p class="text-muted">Circular & Prospectus</p></div></div></a></div>
+    <div class="col-md-4"><a href="#admin-result" class="text-decoration-none"><div class="card card-shadow h-100"><div class="card-body"><h5>Results</h5><p class="text-muted">Add/Update student</p></div></div></a></div>
+    <div class="col-md-4"><a href="#admin-gallery" class="text-decoration-none"><div class="card card-shadow h-100"><div class="card-body"><h5>Gallery</h5><p class="text-muted">Upload photos</p></div></div></a></div>
+    <div class="col-md-4"><a href="#admin-facilities" class="text-decoration-none"><div class="card card-shadow h-100"><div class="card-body"><h5>Facilities</h5><p class="text-muted">Manage items</p></div></div></a></div>
+    <div class="col-md-4"><a href="#admin-contents" class="text-decoration-none"><div class="card card-shadow h-100"><div class="card-body"><h5>Digital Contents</h5><p class="text-muted">E-learning</p></div></div></a></div>
+    <div class="col-md-4"><a href="#admin-contact" class="text-decoration-none"><div class="card card-shadow h-100"><div class="card-body"><h5>Contact</h5><p class="text-muted">Address & phone</p></div></div></a></div>
+    <div class="col-md-4"><a href="#admin-backup" class="text-decoration-none"><div class="card card-shadow h-100 border-primary"><div class="card-body"><h5>Export / Import</h5><p class="text-muted">Backup & restore</p></div></div></a></div>
+  </div>
+
+  <!-- Editors -->
+  <div id="admin-about" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>About Editor</h4>
+    <textarea id="aboutTa" class="form-control" rows="8"></textarea>
+    <button class="btn btn-primary mt-2" data-save="content_about">Save</button>
+    <a href="#about" class="btn btn-outline-secondary mt-2">View Public</a>
+  </div></div>
+
+  <div id="admin-academic" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>Academic Editor</h4>
+    <textarea id="academicTa" class="form-control" rows="8"></textarea>
+    <button class="btn btn-primary mt-2" data-save="content_academic">Save</button>
+    <a href="#academic" class="btn btn-outline-secondary mt-2">View Public</a>
+  </div></div>
+
+  <div id="admin-administration" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>Administration Editor</h4>
+    <textarea id="administrationTa" class="form-control" rows="8"></textarea>
+    <button class="btn btn-primary mt-2" data-save="content_administration">Save</button>
+    <a href="#administration" class="btn btn-outline-secondary mt-2">View Public</a>
+  </div></div>
+
+  <div id="admin-admission" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>Admission Editor</h4>
+    <textarea id="admissionTa" class="form-control" rows="8"></textarea>
+    <button class="btn btn-primary mt-2" data-save="content_admission">Save</button>
+    <a href="#admission" class="btn btn-outline-secondary mt-2">View Public</a>
+  </div></div>
+
+  <div id="admin-contents" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>Digital Contents Editor</h4>
+    <textarea id="contentsTa" class="form-control" rows="8"></textarea>
+    <button class="btn btn-primary mt-2" data-save="content_contents">Save</button>
+    <a href="#contents" class="btn btn-outline-secondary mt-2">View Public</a>
+  </div></div>
+
+  <div id="admin-contact" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>Contact Editor</h4>
+    <textarea id="contactTa" class="form-control" rows="8"></textarea>
+    <button class="btn btn-primary mt-2" data-save="content_contact">Save</button>
+    <a href="#contact" class="btn btn-outline-secondary mt-2">View Public</a>
+  </div></div>
+
+  <!-- Results Admin -->
+  <div id="admin-result" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>Add/Update Student Result</h4>
+    <form id="resForm" class="row g-3">
+      <div class="col-md-2"><input name="roll" class="form-control" placeholder="Roll" required></div>
+      <div class="col-md-2"><select name="class" class="form-select"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div class="col-md-2"><input name="year" type="number" class="form-control" value="2025"></div>
+      <div class="col-md-3"><select name="exam" class="form-select"><option>Half-Yearly</option><option>Annual</option></select></div>
+      <div class="col-md-3"><input name="name" class="form-control" placeholder="Student Name" required></div>
+      <div class="col-md-3"><input name="Bangla" type="number" class="form-control" placeholder="Bangla"></div>
+      <div class="col-md-3"><input name="English" type="number" class="form-control" placeholder="English"></div>
+      <div class="col-md-3"><input name="Math" type="number" class="form-control" placeholder="Math"></div>
+      <div class="col-md-3"><input name="Science" type="number" class="form-control" placeholder="Science"></div>
+      <div class="col-md-3"><input name="ICT" type="number" class="form-control" placeholder="ICT"></div>
+      <div class="col-12"><button class="btn btn-primary" type="submit">Save</button></div>
+    </form>
+  </div></div>
+
+  <!-- Gallery Admin -->
+  <div id="admin-gallery" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>Upload Photos (LocalStorage)</h4>
+    <input type="file" id="galFiles" class="form-control" multiple accept="image/*">
+    <button class="btn btn-primary mt-2" id="galUpload">Upload</button>
+    <div id="galPrev" class="mt-3"></div>
+  </div></div>
+
+  <!-- Facilities Admin -->
+  <div id="admin-facilities" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>Facilities Manager</h4>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Select Facility</label>
+        <select id="facKey" class="form-select"></select>
+        <div class="form-text">Keys: classrooms, lab, library, transport, auditorium, playground</div>
+      </div>
+      <div class="col-md-8">
+        <label class="form-label">Title</label>
+        <input id="facTitle" class="form-control" placeholder="Title">
+        <label class="form-label mt-3">Image URL (optional)</label>
+        <input id="facImg" class="form-control" placeholder="https://...">
+        <label class="form-label mt-3">Description</label>
+        <textarea id="facDesc" class="form-control" rows="6"></textarea>
+        <button class="btn btn-primary mt-3" id="facSave">Save</button>
+        <a class="btn btn-outline-secondary mt-3" href="#facilities">View Public</a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- Backup -->
+  <div id="admin-backup" class="card card-shadow mb-3 d-none"><div class="card-body">
+    <h4>Export / Import</h4>
+    <p class="text-muted">Backup all localStorage data (students, gallery, facilities, content_* keys).</p>
+    <button class="btn btn-success" id="exportBtn">Export Data (.json)</button>
+    <hr>
+    <input id="imp" type="file" class="form-control" accept="application/json">
+    <button id="impBtn" class="btn btn-primary mt-2">Import Now</button>
+    <div id="impMsg" class="mt-2"></div>
+  </div></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ===== Utilities ===== */
+function showSection(id){
+  // hide all top-level sections
+  for(const el of document.querySelectorAll('section')) el.classList.add('d-none');
+  if(id.startsWith('admin-')){
+    document.getElementById('adminArea').classList.remove('d-none');
+    for(const el of document.querySelectorAll('#adminArea > .card')) el.classList.add('d-none');
+    document.getElementById(id).classList.remove('d-none');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }else if(id==='admin'){
+    document.getElementById('adminArea').classList.remove('d-none');
+    for(const el of document.querySelectorAll('#adminArea > .card')) el.classList.add('d-none');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }else{
+    document.getElementById('adminArea').classList.add('d-none');
+    document.getElementById(id).classList.remove('d-none');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+function getLS(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
+function setLS(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function loadHTMLKey(key, elId, fallback="<div class='text-muted'>No content yet. Use Admin Panel.</div>"){
+  const html = localStorage.getItem(key);
+  const el = document.getElementById(elId);
+  if(el) el.innerHTML = (html && html.trim()) ? html : fallback;
+}
+
+/* ===== Seed demo data once ===== */
+(function seed(){
+  if(!localStorage.getItem('seed_onefile_v1')){
+    localStorage.setItem('content_about','<p>H.M.Institution is committed to quality education in Wazirpur, Barishal.</p>');
+    localStorage.setItem('content_academic','<ul><li>Class Routine</li><li>Exam Routine</li><li>Notice Board</li></ul>');
+    localStorage.setItem('content_admission','<p>Admission Circular 2025 published. Apply online.</p>');
+    setLS('students',[
+      {roll:'101', class:'6', year:'2025', exam:'Half-Yearly', name:'Rahim Uddin', marks:{Bangla:80,English:75,Math:90,Science:85,ICT:88}},
+      {roll:'102', class:'7', year:'2025', exam:'Annual', name:'Karim Ali', marks:{Bangla:65,English:70,Math:60,Science:72,ICT:69}}
+    ]);
+    setLS('gallery_images', []);
+    setLS('facilities_items', {
+      classrooms:{title:'Classrooms', img:'', desc:'Multimedia classrooms for better learning.'},
+      lab:{title:'Laboratories', img:'', desc:'Science & Computer labs.'},
+      library:{title:'Library', img:'', desc:'Rich collection of books.'},
+      transport:{title:'Transport', img:'', desc:'Safe daily transport.'},
+      auditorium:{title:'Auditorium', img:'', desc:'Seminars & cultural programs.'},
+      playground:{title:'Playground', img:'', desc:'Spacious playground for sports.'}
+    });
+    localStorage.setItem('seed_onefile_v1','1');
+  }
+})();
+
+/* ===== Public autoloads ===== */
+loadHTMLKey('content_academic','homeNotice');
+loadHTMLKey('content_admission','homeAdmission');
+loadHTMLKey('content_about','aboutContent');
+loadHTMLKey('content_academic','academicContent');
+loadHTMLKey('content_administration','administrationContent');
+loadHTMLKey('content_admission','admissionContent');
+loadHTMLKey('content_contents','contentsContent');
+loadHTMLKey('content_contact','contactContent');
+
+// Gallery
+function renderGallery(){
+  const wrap = document.getElementById('galWrap');
+  const items = getLS('gallery_images', []);
+  wrap.innerHTML = items.length? '<div class="gallery-grid">'+items.map(s=>`<img src="${s}">`).join('')+'</div>' : '<div class="alert alert-info">No images yet.</div>';
+}
+renderGallery();
+
+// Facilities
+function renderFacilityDetail(){
+  const items = getLS('facilities_items', {});
+  const keys = Object.keys(items);
+  if(!keys.length) return;
+  const key = (location.hash.includes('facility=') ? location.hash.split('facility=')[1] : '') || 'classrooms';
+  const it = items[key] || items[keys[0]];
+  document.getElementById('facTitle').textContent = it.title || key;
+  document.getElementById('facImg').src = it.img || 'https://picsum.photos/960/420?random=10';
+  document.getElementById('facDesc').textContent = it.desc || '';
+  const vKey='views_'+key, v=(+localStorage.getItem(vKey)||0)+1; localStorage.setItem(vKey, v);
+  document.getElementById('facViews').textContent='Views: '+v;
+}
+function renderFacilityList(){
+  const items = getLS('facilities_items', {});
+  const ul = document.getElementById('facList');
+  ul.innerHTML = Object.keys(items).map(k=>`<li class="list-group-item"><a href="#facilities&facility=${k}" class="text-decoration-none">${items[k].title}</a></li>`).join('');
+}
+renderFacilityList();
+renderFacilityDetail();
+
+// Result search
+function resultSearch(){
+  const form = document.getElementById('search');
+  if(!form) return;
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const {exam, cls, year, roll} = Object.fromEntries(new FormData(form).entries());
+    const arr = getLS('students', []);
+    const s = arr.find(x=>x.exam===exam && x.class===cls && x.year===year && x.roll===roll) ||
+              arr.find(x=>x.class===cls && x.year===year && x.roll===roll);
+    const out = document.getElementById('resultOut');
+    if(!s){ out.innerHTML = '<div class="alert alert-warning">No record found.</div>'; return; }
+    const subs=Object.keys(s.marks), total=subs.reduce((t,k)=>t+(s.marks[k]||0),0), gpa=(total/subs.length/20).toFixed(2);
+    out.innerHTML = `
+    <div class="card card-shadow">
+      <div class="card-body">
+        <div class="d-flex justify-content-between"><h5>Marksheet</h5><button class="btn btn-outline-secondary btn-sm" onclick="window.print()">Print</button></div>
+        <div class="row g-2">
+          <div class="col-md-3"><strong>Name:</strong> ${s.name}</div>
+          <div class="col-md-2"><strong>Roll:</strong> ${s.roll}</div>
+          <div class="col-md-2"><strong>Class:</strong> ${s.class}</div>
+          <div class="col-md-2"><strong>Year:</strong> ${s.year}</div>
+          <div class="col-md-3"><strong>Exam:</strong> ${s.exam}</div>
+        </div>
+        <table class="table table-bordered mt-3">
+          <thead><tr><th>Subject</th><th>Marks</th></tr></thead>
+          <tbody>${subs.map(k=>`<tr><td>${k}</td><td>${s.marks[k]}</td></tr>`).join('')}</tbody>
+          <tfoot><tr><th>Total / GPA</th><th>${total} / ${gpa}</th></tr></tfoot>
+        </table>
+      </div>
+    </div>`;
+  });
+}
+resultSearch();
+
+/* ===== Admin auth ===== */
+const loginBtn = document.getElementById('loginBtn');
+loginBtn?.addEventListener('click', ()=>{
+  const u=document.getElementById('user').value.trim();
+  const p=document.getElementById('pass').value;
+  if(u==='admin' && p==='1234'){
+    localStorage.setItem('admin_logged','true');
+    const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal')) || new bootstrap.Modal(document.getElementById('loginModal'));
+    modal.hide();
+    location.hash = 'admin';
+  }else{
+    const err=document.getElementById('loginErr');
+    err.textContent='Invalid credentials';
+    err.classList.remove('d-none');
+  }
+});
+
+document.getElementById('logoutBtn')?.addEventListener('click', ()=>{
+  localStorage.removeItem('admin_logged'); location.hash = 'home';
+});
+
+/* ===== Admin editors init/save ===== */
+function requireLogin(){ return localStorage.getItem('admin_logged')==='true' }
+function initEditors(){
+  const map = [
+    ['aboutTa','content_about'],
+    ['academicTa','content_academic'],
+    ['administrationTa','content_administration'],
+    ['admissionTa','content_admission'],
+    ['contentsTa','content_contents'],
+    ['contactTa','content_contact'],
+  ];
+  map.forEach(([ta,key])=>{ const el=document.getElementById(ta); if(el) el.value = localStorage.getItem(key)||''; });
+  document.querySelectorAll('[data-save]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const key = btn.getAttribute('data-save');
+      const taId = btn.previousElementSibling.id;
+      localStorage.setItem(key, document.getElementById(taId).value);
+      alert('Saved ✔');
+    });
+  });
+}
+initEditors();
+
+// Results admin
+document.getElementById('resForm')?.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const s = Object.fromEntries(fd.entries());
+  const rec = { roll:s.roll.trim(), class:s.class, year:s.year, exam:s.exam, name:s.name, marks:{
+    Bangla:+(s.Bangla||0), English:+(s.English||0), Math:+(s.Math||0), Science:+(s.Science||0), ICT:+(s.ICT||0)
+  }};
+  const arr = getLS('students', []);
+  const i = arr.findIndex(x=>x.roll===rec.roll && x.class===rec.class && x.year===rec.year && x.exam===rec.exam);
+  if(i>-1) arr[i]=rec; else arr.push(rec);
+  setLS('students', arr);
+  alert('Saved ✔'); e.target.reset();
+});
+
+// Gallery admin
+document.getElementById('galUpload')?.addEventListener('click', ()=>{
+  const input = document.getElementById('galFiles');
+  const files = Array.from(input.files||[]);
+  const list = getLS('gallery_images', []);
+  if(!files.length) return alert('Choose images');
+  let left = files.length;
+  files.forEach(file=>{
+    const r = new FileReader();
+    r.onload = e=>{ list.push(e.target.result); left--; if(left===0){ setLS('gallery_images', list); alert('Uploaded ✔'); document.getElementById('galPrev').innerHTML=list.map(src=>`<img src="${src}" style="width:100%;height:160px;object-fit:cover;border-radius:.5rem;margin:6px 0;">`).join(''); renderGallery(); } };
+    r.readAsDataURL(file);
+  });
+});
+// load existing preview
+(function(){ const existing = getLS('gallery_images', []); if(existing.length){ document.getElementById('galPrev').innerHTML = existing.map(src=>`<img src="${src}" style="width:100%;height:160px;object-fit:cover;border-radius:.5rem;margin:6px 0;">`).join(''); }})();
+
+// Facilities admin
+function initFacilities(){
+  const items = getLS('facilities_items', {});
+  const sel = document.getElementById('facKey');
+  if(!sel) return;
+  sel.innerHTML = Object.keys(items).map(k=>`<option value="${k}">${items[k].title}</option>`).join('');
+  sel.addEventListener('change', onFacilitySelect);
+  onFacilitySelect();
+}
+function onFacilitySelect(){
+  const k = document.getElementById('facKey').value;
+  const items = getLS('facilities_items', {});
+  const it = items[k]||{title:'',img:'',desc:''};
+  document.getElementById('facTitle').value = it.title||'';
+  document.getElementById('facImg').value = it.img||'';
+  document.getElementById('facDesc').value = it.desc||'';
+}
+document.getElementById('facSave')?.addEventListener('click', ()=>{
+  const k = document.getElementById('facKey').value.trim();
+  const title = document.getElementById('facTitle').value.trim();
+  const img = document.getElementById('facImg').value.trim();
+  const desc = document.getElementById('facDesc').value.trim();
+  const items = getLS('facilities_items', {});
+  items[k] = { title, img, desc };
+  setLS('facilities_items', items);
+  alert('Facility saved ✔');
+  renderFacilityList(); renderFacilityDetail();
+});
+initFacilities();
+
+// Backup
+document.getElementById('exportBtn')?.addEventListener('click', ()=>{
+  const data = {meta:{app:'HMInstitution-OneFile',version:'1.0',ts:new Date().toISOString()}, storage:{}};
+  const keys = ['students','gallery_images','facilities_items'];
+  keys.forEach(k=>{ data.storage[k]=getLS(k,null); });
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k.startsWith('content_')) data.storage[k]=localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='HMInstitution-backup.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+document.getElementById('impBtn')?.addEventListener('click', ()=>{
+  const f = document.getElementById('imp').files[0];
+  if(!f) return alert('Choose a JSON file');
+  const r = new FileReader();
+  r.onload = e=>{
+    try{
+      const d = JSON.parse(e.target.result);
+      if(!d.storage) throw new Error('Invalid');
+      Object.entries(d.storage).forEach(([k,v])=>{
+        if(typeof v === 'string' && k.startsWith('content_')) localStorage.setItem(k, v);
+        else localStorage.setItem(k, JSON.stringify(v));
+      });
+      document.getElementById('impMsg').innerHTML = '<div class="alert alert-success">Import success ✔ Reload sections.</div>';
+      // refresh renders
+      loadHTMLKey('content_about','aboutContent');
+      loadHTMLKey('content_academic','academicContent');
+      loadHTMLKey('content_administration','administrationContent');
+      loadHTMLKey('content_admission','admissionContent');
+      loadHTMLKey('content_contents','contentsContent');
+      loadHTMLKey('content_contact','contactContent');
+      renderGallery(); renderFacilityList(); renderFacilityDetail();
+    }catch(err){
+      document.getElementById('impMsg').innerHTML = '<div class="alert alert-danger">Import failed</div>';
+    }
+  };
+  r.readAsText(f);
+});
+
+/* ===== Hash Router ===== */
+function onHash(){
+  let h = (location.hash||'#home').replace('#','');
+  if(h==='') h='home';
+  // admin auth
+  if(h.startsWith('admin')){
+    if(!requireLogin()){
+      const modal = new bootstrap.Modal(document.getElementById('loginModal'));
+      modal.show();
+      location.hash='home';
+      return;
+    }
+  }
+  // support facilities deep links (#facilities&facility=lab)
+  const parts = h.split('&'); const id = parts[0];
+  showSection(id);
+  if(id==='facilities') renderFacilityDetail();
+}
+window.addEventListener('hashchange', onHash);
+onHash();
+</script>
+</body>
+</html>
